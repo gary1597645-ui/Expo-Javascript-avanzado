@@ -2,7 +2,7 @@
     <div class="container">
         <a class="navbar-brand" routerLink="/">EventPass Admin</a>
         <div class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-auto">
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item">
                     <a class="nav-link" routerLink="/eventos" routerLinkActive="active">Eventos</a>
                 </li>
@@ -13,6 +13,16 @@
                     <a class="nav-link" routerLink="/inscripciones" routerLinkActive="active">Inscripciones</a>
                 </li>
             </ul>
+
+            <!-- Muestra el nombre del admin activo o el botón para iniciar sesión y obtener el JWT -->
+            <div class="d-flex align-items-center gap-2">
+                @if (authService.usuarioActual(); as admin) {
+                <span class="badge bg-success">{{ admin.nombre }}</span>
+                <button class="btn btn-outline-light btn-sm" (click)="salir()">Cerrar sesión</button>
+                } @else {
+                <a class="btn btn-warning btn-sm" routerLink="/login">Iniciar sesión</a>
+                }
+            </div>
         </div>
     </div>
 </nav>

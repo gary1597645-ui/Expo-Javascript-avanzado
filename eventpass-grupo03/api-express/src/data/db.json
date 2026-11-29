@@ -1,0 +1,354 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Laura Medina",
+      "correo": "laura.medina@utp.edu.pe",
+      "codigo": "U10000001",
+      "rol": "admin",
+      "password": "$2a$10$gvjnLH0Lms8QVSzg1/iPjeppTHq9jSfBCs62pX39j84ujyDgUq4om"
+    },
+    {
+      "id": 2,
+      "nombre": "Diego Rojas",
+      "correo": "diego.rojas@utp.edu.pe",
+      "codigo": "U10000002",
+      "rol": "admin",
+      "password": "$2a$10$B.T1NCYd4HO6hAIXUmleTe5J916XGg3LTb6FFHe.c5g4ifAG17o0q"
+    },
+    {
+      "id": 3,
+      "nombre": "Ana Torres",
+      "correo": "ana.torres@utp.edu.pe",
+      "codigo": "U20231234",
+      "rol": "estudiante",
+      "password": "$2a$10$v5Xoooyr4muA/xwQ1qyiUu8U266G7v2lDQgj815JG0K2Nw7dKBzXK"
+    },
+    {
+      "id": 4,
+      "nombre": "Luis Quispe",
+      "correo": "luis.quispe@utp.edu.pe",
+      "codigo": "U20231235",
+      "rol": "estudiante",
+      "password": "$2a$10$qzQticlCzDZalnnWAMaI1.lO9PKzI4KrjikJUgh1ZXigahcJ81ZzW"
+    },
+    {
+      "id": 5,
+      "nombre": "Maria Gomez",
+      "correo": "maria.gomez@utp.edu.pe",
+      "codigo": "U20231236",
+      "rol": "estudiante",
+      "password": "$2a$10$24JqkskEDcffOvxf283OJObdLKRczjFZbdvt1tGhfogmafaCLVtoW"
+    },
+    {
+      "id": 6,
+      "nombre": "Carlos Ruiz",
+      "correo": "carlos.ruiz@utp.edu.pe",
+      "codigo": "U20231237",
+      "rol": "estudiante",
+      "password": "$2a$10$/UleQvV7rdoMWeaYwCFw0.bJuGAhYbB12eu09RIBOeUfmidGeWmVy"
+    },
+    {
+      "id": 7,
+      "nombre": "Sofia Vega",
+      "correo": "sofia.vega@utp.edu.pe",
+      "codigo": "U20231238",
+      "rol": "estudiante",
+      "password": "$2a$10$E6IvcuLErE7C0qlqGAj9G.afbjh3JugOWuMrJwshEufhdEOlNB3xO"
+    },
+    {
+      "id": 8,
+      "nombre": "Pedro Silva",
+      "correo": "pedro.silva@utp.edu.pe",
+      "codigo": "U20231239",
+      "rol": "estudiante",
+      "password": "$2a$10$o5ykiF06m4hV/SHDFwbFqOUxVkLoaG1YvGKJMEFHAYbRQvgm/dLaa"
+    }
+  ],
+  "eventos": [
+    {
+      "nombre": "Conferencia de JavaScriptt",
+      "lugar": "Auditorio Principal",
+      "fecha": "2026-12-10",
+      "capacidadMax": 5,
+      "descripcion": "Charla sobre JavaScript moderno y desarrollo web.",
+      "horaInicio": "09:00",
+      "horaFin": "11:00",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Taller de Angular",
+      "capacidadMax": 10,
+      "fecha": "2026-12-12",
+      "lugar": "Laboratorio de Informatica",
+      "descripcion": "Taller practico de componentes y servicios.",
+      "horaInicio": "14:00",
+      "horaFin": "17:00"
+    },
+    {
+      "id": 3,
+      "nombre": "Feria de proyectos",
+      "capacidadMax": 80,
+      "fecha": "2026-12-15",
+      "lugar": "Patio Central",
+      "descripcion": "Exhibicion de proyectos de estudiantes.",
+      "horaInicio": "10:00",
+      "horaFin": "13:00"
+    },
+    {
+      "id": 4,
+      "nombre": "Hackaton universitaria",
+      "capacidadMax": 60,
+      "fecha": "2026-12-18",
+      "lugar": "Centro de convenciones",
+      "descripcion": "Encuentro para crear soluciones tecnologicas.",
+      "horaInicio": "08:00",
+      "horaFin": "18:00"
+    },
+    {
+      "id": 5,
+      "nombre": "Charla de inteligencia artificial",
+      "capacidadMax": 50,
+      "fecha": "2026-12-20",
+      "lugar": "Auditorio Principal",
+      "descripcion": "Introduccion a la inteligencia artificial.",
+      "horaInicio": "17:00",
+      "horaFin": "19:00"
+    },
+    {
+      "id": 6,
+      "nombre": "Taller de diseno UX",
+      "capacidadMax": 35,
+      "fecha": "2026-12-22",
+      "lugar": "Sala de Innovacion",
+      "descripcion": "Principios de diseno de experiencia de usuario.",
+      "horaInicio": "09:00",
+      "horaFin": "12:00"
+    },
+    {
+      "id": 7,
+      "nombre": "Encuentro de emprendimiento",
+      "capacidadMax": 100,
+      "fecha": "2026-12-27",
+      "lugar": "Centro de convenciones",
+      "descripcion": "Ideas y experiencias de emprendimiento estudiantil.",
+      "horaInicio": "18:00",
+      "horaFin": "21:00"
+    },
+    {
+      "id": 8,
+      "nombre": "Taller de desarrollo web",
+      "capacidadMax": 40,
+      "fecha": "2026-12-29",
+      "lugar": "Laboratorio de Informatica",
+      "descripcion": "Practica de desarrollo de aplicaciones web.",
+      "horaInicio": "13:00",
+      "horaFin": "16:00"
+    }
+  ],
+  "inscripciones": [
+    {
+      "id": 2,
+      "codigo": "INS-0002",
+      "eventoId": 1,
+      "estudianteId": 4,
+      "estudianteNombre": "Luis Quispe",
+      "fechaInscripcion": "2026-11-02",
+      "estado": "confirmada"
+    },
+    {
+      "id": 3,
+      "codigo": "INS-0003",
+      "eventoId": 1,
+      "estudianteId": 5,
+      "estudianteNombre": "Maria Gomez",
+      "fechaInscripcion": "2026-11-03",
+      "estado": "confirmada"
+    },
+    {
+      "id": 4,
+      "codigo": "INS-0004",
+      "eventoId": 1,
+      "estudianteId": 6,
+      "estudianteNombre": "Carlos Ruiz",
+      "fechaInscripcion": "2026-11-04",
+      "estado": "confirmada"
+    },
+    {
+      "id": 5,
+      "codigo": "INS-0005",
+      "eventoId": 1,
+      "estudianteId": 7,
+      "estudianteNombre": "Sofia Vega",
+      "fechaInscripcion": "2026-11-05",
+      "estado": "confirmada"
+    },
+    {
+      "id": 6,
+      "codigo": "INS-0006",
+      "eventoId": 2,
+      "estudianteId": 3,
+      "estudianteNombre": "Ana Torres",
+      "fechaInscripcion": "2026-11-06",
+      "estado": "confirmada"
+    },
+    {
+      "id": 7,
+      "codigo": "INS-0007",
+      "eventoId": 2,
+      "estudianteId": 4,
+      "estudianteNombre": "Luis Quispe",
+      "fechaInscripcion": "2026-11-07",
+      "estado": "confirmada"
+    },
+    {
+      "id": 8,
+      "codigo": "INS-0008",
+      "eventoId": 2,
+      "estudianteId": 5,
+      "estudianteNombre": "Maria Gomez",
+      "fechaInscripcion": "2026-11-08",
+      "estado": "confirmada"
+    },
+    {
+      "id": 9,
+      "codigo": "INS-0009",
+      "eventoId": 2,
+      "estudianteId": 6,
+      "estudianteNombre": "Carlos Ruiz",
+      "fechaInscripcion": "2026-11-09",
+      "estado": "confirmada"
+    },
+    {
+      "id": 10,
+      "codigo": "INS-0010",
+      "eventoId": 2,
+      "estudianteId": 7,
+      "estudianteNombre": "Sofia Vega",
+      "fechaInscripcion": "2026-11-10",
+      "estado": "confirmada"
+    },
+    {
+      "id": 11,
+      "codigo": "INS-0011",
+      "eventoId": 2,
+      "estudianteId": 8,
+      "estudianteNombre": "Pedro Silva",
+      "fechaInscripcion": "2026-11-11",
+      "estado": "confirmada"
+    },
+    {
+      "id": 13,
+      "codigo": "INS-0013",
+      "eventoId": 2,
+      "estudianteId": 4,
+      "estudianteNombre": "Luis Quispe",
+      "fechaInscripcion": "2026-11-13",
+      "estado": "confirmada"
+    },
+    {
+      "id": 14,
+      "codigo": "INS-0014",
+      "eventoId": 2,
+      "estudianteId": 5,
+      "estudianteNombre": "Maria Gomez",
+      "fechaInscripcion": "2026-11-14",
+      "estado": "confirmada"
+    },
+    {
+      "id": 15,
+      "codigo": "INS-0015",
+      "eventoId": 3,
+      "estudianteId": 6,
+      "estudianteNombre": "Carlos Ruiz",
+      "fechaInscripcion": "2026-11-15",
+      "estado": "confirmada"
+    },
+    {
+      "id": 16,
+      "codigo": "INS-0016",
+      "eventoId": 4,
+      "estudianteId": 7,
+      "estudianteNombre": "Sofia Vega",
+      "fechaInscripcion": "2026-11-16",
+      "estado": "confirmada"
+    },
+    {
+      "id": 17,
+      "codigo": "INS-0017",
+      "eventoId": 5,
+      "estudianteId": 8,
+      "estudianteNombre": "Pedro Silva",
+      "fechaInscripcion": "2026-11-17",
+      "estado": "confirmada"
+    },
+    {
+      "id": 19,
+      "codigo": "INS-0019",
+      "eventoId": 7,
+      "estudianteId": 4,
+      "estudianteNombre": "Luis Quispe",
+      "fechaInscripcion": "2026-11-19",
+      "estado": "cancelada"
+    },
+    {
+      "id": 20,
+      "codigo": "INS-0020",
+      "eventoId": 8,
+      "estudianteId": 5,
+      "estudianteNombre": "Maria Gomez",
+      "fechaInscripcion": "2026-11-20",
+      "estado": "en_espera"
+    },
+    {
+      "codigo": "INS-3524",
+      "eventoId": 6,
+      "estudianteId": 3,
+      "fechaInscripcion": "2026-11-25",
+      "estado": "rechazada",
+      "creadoEn": "2026-11-25T22:08:43.524Z",
+      "id": 23
+    },
+    {
+      "codigo": "INS-5450",
+      "eventoId": 4,
+      "estudianteId": 3,
+      "fechaInscripcion": "2026-11-25",
+      "estado": "aprobada",
+      "creadoEn": "2026-11-25T22:08:45.450Z",
+      "id": 24
+    },
+    {
+      "codigo": "INS-4632",
+      "eventoId": 8,
+      "estudianteId": 3,
+      "fechaInscripcion": "2026-11-25",
+      "estado": "aprobada",
+      "creadoEn": "2026-11-25T22:16:44.632Z",
+      "id": 26
+    },
+    {
+      "codigo": "INS-1963",
+      "eventoId": 5,
+      "estudianteId": 3,
+      "estudianteNombre": "Ana Torres",
+      "fechaInscripcion": "2026-11-29",
+      "estado": "aprobada",
+      "creadoEn": "2026-11-29T23:35:31.967Z",
+      "id": 27,
+      "usuarioId": 3
+    },
+    {
+      "codigo": "INS-1070",
+      "eventoId": 7,
+      "estudianteId": 3,
+      "estudianteNombre": "Ana Torres",
+      "fechaInscripcion": "2026-11-29",
+      "estado": "rechazada",
+      "creadoEn": "2026-11-29T23:41:51.073Z",
+      "id": 28,
+      "usuarioId": 3
+    }
+  ]
+}
