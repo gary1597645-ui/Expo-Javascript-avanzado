@@ -2,41 +2,25 @@ import express from 'express';
 import cors from 'cors';
 import { registrarPeticion } from './middlewares/logger.js';
 import { manejadorErrores } from './middlewares/errorHandler.js';
-import { verificarToken, soloAdmin } from './middlewares/auth.js';
-import * as authCtrl from './controllers/authController.js';
-import * as eventosCtrl from './controllers/eventosController.js';
-import * as inscCtrl from './controllers/inscripcionesController.js';
-import * as usuariosCtrl from './controllers/usuariosController.js';
-import * as statsCtrl from './controllers/estadisticasController.js';
+import authRoutes from './routes/authRoutes.js';
+import eventosRoutes from './routes/eventosRoutes.js';
+import inscripcionesRoutes from './routes/inscripcionesRoutes.js';
+import usuariosRoutes from './routes/usuariosRoutes.js';
+import estadisticasRoutes from './routes/estadisticasRoutes.js';
 
 const app = express();
 
-// Habilita CORS para permitir peticiones desde los puertos 4200, 5173, 5174 y 3001.
+// Middlewares globales: CORS para los 4 frontends, parser JSON y registro de peticiones.
 app.use(cors());
-// Parsea el cuerpo JSON de las peticiones entrantes.
 app.use(express.json());
-// Registra cada petición entrante en consola.
 app.use(registrarPeticion);
 
-// Ruta pública de autenticación.
-app.post('/auth/login', authCtrl.login);
-
-// Rutas del catálogo (Eventos).
-app.get('/eventos', eventosCtrl.listarEventos);
-app.get('/eventos/:id', eventosCtrl.obtenerEvento);
-app.post('/eventos', verificarToken, soloAdmin, eventosCtrl.crearEvento);
-app.put('/eventos/:id', verificarToken, soloAdmin, eventosCtrl.actualizarEvento);
-app.delete('/eventos/:id', verificarToken, soloAdmin, eventosCtrl.eliminarEvento);
-
-// Rutas de transacciones (Inscripciones).
-app.get('/inscripciones', inscCtrl.listarInscripciones);
-app.post('/inscripciones', verificarToken, inscCtrl.crearInscripcion);
-app.patch('/inscripciones/:id', verificarToken, soloAdmin, inscCtrl.cambiarEstadoInscripcion);
-app.delete('/inscripciones/:id', verificarToken, inscCtrl.eliminarInscripcion);
-
-// Rutas de perfil y estadísticas.
-app.get('/usuarios/:id', verificarToken, usuariosCtrl.obtenerUsuario);
-app.get('/estadisticas', statsCtrl.obtenerEstadisticas);
+// Arquitectura por capas: cada recurso delega sus rutas a src/routes/.
+app.use('/auth', authRoutes);
+app.use('/eventos', eventosRoutes);
+app.use('/inscripciones', inscripcionesRoutes);
+app.use('/usuarios', usuariosRoutes);
+app.use('/estadisticas', estadisticasRoutes);
 
 // Manejador de errores centralizado (siempre al final).
 app.use(manejadorErrores);
