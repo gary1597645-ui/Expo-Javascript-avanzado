@@ -16,6 +16,7 @@ export class Login {
 
   correo = '';
   password = '';
+  mostrarPassword = false;
   // Signals para que Angular actualice la vista inmediatamente sin depender de Zone.js
   error = signal('');
   cargando = signal(false);

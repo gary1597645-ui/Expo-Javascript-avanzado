@@ -68,29 +68,49 @@ const grilla = computed(() =>
 </script>
 
 <template>
-  <div class="container-fluid py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-      <div>
-        <h2 class="mb-0 text-dark">EventPass — Kiosko de Disponibilidad en Vivo</h2>
-        <small class="text-muted">
-          Disponibilidad del {{ fechaSeleccionada }} · Actualización cada 30 s · Última: {{ ultimaActualizacion }}
-        </small>
-      </div>
-      <div class="d-flex align-items-center gap-2">
-        <label for="fecha-eventos" class="form-label mb-0 fw-semibold">Fecha:</label>
-        <!-- v-model mantiene los filtros sincronizados con el estado de Vue. -->
-        <select id="fecha-eventos" v-model="fechaSeleccionada" class="form-select" style="width: 170px;">
-          <option v-for="fecha in fechasDisponibles" :key="fecha" :value="fecha">{{ fecha }}</option>
-        </select>
-        <label class="form-label mb-0 fw-semibold">Filtrar por lugar:</label>
-        <select v-model="lugarSeleccionado" class="form-select" style="width: 240px;">
-          <option value="">Todos los lugares</option>
-          <option v-for="lugar in lugares" :key="lugar" :value="lugar">
-            {{ lugar }}
-          </option>
-        </select>
-      </div>
-    </div>
+  <div class="ep-shell">
+    <header class="ep-topbar">
+      <a class="ep-brand" href="/" aria-label="EventPass, inicio">
+        <img class="ep-brand-mark" src="/eventpass-mark.svg" alt="" aria-hidden="true">
+        <span class="ep-brand-copy">
+          <strong>EventPass</strong>
+          <small>Kiosko del campus</small>
+        </span>
+      </a>
+      <span class="ep-live-indicator"><i></i> Disponibilidad en vivo</span>
+    </header>
+
+    <main class="ep-dashboard">
+      <section class="ep-page-heading">
+        <div>
+          <span class="ep-eyebrow">Agenda del campus</span>
+          <h1>Disponibilidad de eventos</h1>
+          <p>Consulta los horarios y el aforo antes de elegir una actividad.</p>
+        </div>
+        <div class="ep-refresh">
+          <span>Actualización automática cada 30 s</span>
+          <strong>Última consulta: {{ ultimaActualizacion || 'cargando' }}</strong>
+        </div>
+      </section>
+
+      <section class="ep-filter-panel">
+        <div class="ep-filter-field">
+          <label for="fecha-eventos" class="form-label">Fecha</label>
+          <!-- v-model mantiene los filtros sincronizados con el estado de Vue. -->
+          <select id="fecha-eventos" v-model="fechaSeleccionada" class="form-select">
+            <option v-for="fecha in fechasDisponibles" :key="fecha" :value="fecha">{{ fecha }}</option>
+          </select>
+        </div>
+        <div class="ep-filter-field">
+          <label for="lugar-eventos" class="form-label">Lugar</label>
+          <select id="lugar-eventos" v-model="lugarSeleccionado" class="form-select">
+            <option value="">Todos los lugares</option>
+            <option v-for="lugar in lugares" :key="lugar" :value="lugar">
+              {{ lugar }}
+            </option>
+          </select>
+        </div>
+      </section>
 
     <div v-if="cargando" class="alert alert-info">Cargando disponibilidad del campus...</div>
     <div v-else-if="error" class="alert alert-danger">{{ error }}</div>
@@ -104,7 +124,7 @@ const grilla = computed(() =>
     />
 
     <!-- Panel de detalle al hacer @click en una celda -->
-    <div v-if="celdaActiva" class="card border-primary mt-4 shadow-sm">
+    <div v-if="celdaActiva" class="card ep-detail-card mt-4">
       <div class="card-body d-flex justify-content-between align-items-center">
         <div>
           <h5 class="card-title mb-1">
@@ -122,5 +142,6 @@ const grilla = computed(() =>
         </button>
       </div>
     </div>
+    </main>
   </div>
 </template>

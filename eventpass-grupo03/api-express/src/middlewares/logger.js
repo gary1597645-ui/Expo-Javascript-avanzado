@@ -1,7 +1,7 @@
-// Registra en consola el método HTTP, ruta y la latencia en ms al terminar la respuesta; si no se llama a next() las peticiones quedan colgadas infinitamente 
+// Mide la duración y registra método, ruta y estado de cada petición.
 export const registrarPeticion = (req, res, next) => {
     const inicio = Date.now();
-    // Escucha el evento 'finish' de la respuesta para conocer el statusCode real asignado por el controlador.
+    // Al terminar la respuesta, registra el estado HTTP que asignó Express.
     res.on('finish', () => {
         console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - inicio}ms`);
     });

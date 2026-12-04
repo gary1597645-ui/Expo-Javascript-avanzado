@@ -1,19 +1,18 @@
 import { leerDB, guardarDB } from '../data/store.js';
-// Reutiliza los validadores de core-js importando todo el módulo para evitar errores si los nombres de funciones difieren.
+// Carga validadores compartidos y aplica las reglas de inscripción en este controlador.
 import * as validadores from '../../../core-js/validadores.js';
 
-// Estados reales de EventPass en db.json; los inactivos no ocupan cupo en el aforo del evento.
+// Las inscripciones rechazadas o canceladas no ocupan cupo del evento.
 const ESTADOS_INACTIVOS = ['rechazada', 'cancelada'];
 const ESTADOS_VALIDOS = ['pendiente', 'en_espera', 'aprobada', 'confirmada', 'rechazada', 'cancelada'];
 
-// Filtra inscripciones por estudianteId/usuarioId (React), eventoId (Vue/Next) o codigo (Next consulta pública); 
-// si se borra el filtro por codigo, la búsqueda pública en Next.js devolvería todas las inscripciones en lugar de una sola.
+// Permite consultar inscripciones por estudiante, evento o código.
 export const listarInscripciones = async (req, res, next) => {
   try {
     const db = await leerDB();
     let lista = db.inscripciones;
 
-    // Acepta tanto ?estudianteId= (usado por tu inscripcionesAxios.js) como ?usuarioId= (contrato general).
+    // Acepta ambos nombres de ID para mantener compatibilidad con los clientes.
     const idEstudianteQuery = req.query.estudianteId ?? req.query.usuarioId;
     if (idEstudianteQuery) {
       lista = lista.filter(
@@ -35,15 +34,15 @@ export const listarInscripciones = async (req, res, next) => {
   }
 };
 
-// Registra una nueva inscripción aplicando las validaciones de formato, existencia y reglas de negocio de EventPass.
+// Aplica las reglas de negocio antes de guardar una inscripción.
 export const crearInscripcion = async (req, res, next) => {
   try {
     const db = await leerDB();
     const { eventoId } = req.body;
-    // Normaliza el ID del estudiante sin importar si React envía estudianteId o usuarioId; si no se hace esto, fallaría con 400 aunque el usuario esté logueado.
+    // Lee el ID del estudiante con cualquiera de los nombres admitidos.
     const idEstudiante = req.body.estudianteId ?? req.body.usuarioId;
 
-    // 1. Validación de estructura y campos requeridos (400 Bad Request).
+    // Comprueba los campos mínimos antes de continuar.
     const errores = typeof validadores.validarInscripcion === 'function' ? validadores.validarInscripcion(req.body) : [];
     if (!eventoId || !idEstudiante) {
       errores.push('eventoId y estudianteId/usuarioId son obligatorios');
@@ -52,13 +51,13 @@ export const crearInscripcion = async (req, res, next) => {
       return res.status(400).json({ error: 'Datos de inscripción inválidos', errores });
     }
 
-    // 2. Verifica que el evento exista en el catálogo; si alguien envía un ID falso, responde 404.
+    // Confirma que el evento exista antes de asignar un cupo.
     const evento = db.eventos.find((e) => String(e.id) === String(eventoId));
     if (!evento) {
       return res.status(404).json({ error: 'El evento seleccionado no existe' });
     }
 
-    // 3a. Regla de negocio: impide que un estudiante se inscriba dos veces al mismo evento.
+    // Evita que un estudiante repita una inscripción activa al mismo evento.
     const yaInscrito = db.inscripciones.some(
       (i) =>
         String(i.eventoId) === String(eventoId) &&
@@ -71,8 +70,7 @@ export const crearInscripcion = async (req, res, next) => {
       });
     }
 
-    // 3b. Cuenta inscritos activos contra capacidadMax y bloquea con 409 si alcanza el aforo; si se borra este bloque, 
-    // el sistema permitiría sobreventa de cupos.
+    // Cuenta las inscripciones activas y rechaza el registro si el aforo está lleno.
     const aforoMaximo = Number(evento.capacidadMax ?? evento.capacidad ?? 0);
     const ocupados = db.inscripciones.filter(
       (i) => String(i.eventoId) === String(eventoId) && !ESTADOS_INACTIVOS.includes(i.estado)
@@ -84,7 +82,7 @@ export const crearInscripcion = async (req, res, next) => {
       });
     }
 
-    // 4. Genera el ID y código correlativo con padStart si el cliente no lo envió; sin estas líneas daría ReferenceError al crear.
+    // Asigna un ID y un código cuando el cliente no los envía.
     const nuevoId =
       db.inscripciones.length > 0
         ? Math.max(...db.inscripciones.map((i) => Number(i.id))) + 1
@@ -109,7 +107,7 @@ export const crearInscripcion = async (req, res, next) => {
   }
 };
 
-// Permite al administrador aprobar o rechazar una inscripción, volviendo a comprobar el aforo antes de aprobar para evitar sobrepasar la capacidad.
+// Actualiza el estado y verifica de nuevo el aforo al aprobar.
 export const cambiarEstadoInscripcion = async (req, res, next) => {
   try {
     const db = await leerDB();
@@ -121,7 +119,7 @@ export const cambiarEstadoInscripcion = async (req, res, next) => {
       return res.status(400).json({ error: 'Estado inválido', errores: ['Estado inválido'] });
     }
 
-    // Comprueba que las aprobadas/confirmadas actuales no hayan llenado capacidadMax antes de aprobar una nueva solicitud.
+    // Comprueba que quede espacio antes de confirmar la inscripción.
     if (estado === 'aprobada' || estado === 'confirmada') {
       const inscripcion = db.inscripciones[idx];
       const evento = db.eventos.find((e) => String(e.id) === String(inscripcion.eventoId));
@@ -146,7 +144,7 @@ export const cambiarEstadoInscripcion = async (req, res, next) => {
   }
 };
 
-// Cancela/elimina una inscripción de db.json; si el ID no existe devuelve 404.
+// Elimina la inscripción por ID y guarda el cambio en db.json.
 export const eliminarInscripcion = async (req, res, next) => {
   try {
     const db = await leerDB();

@@ -1,33 +1,43 @@
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5 col-lg-4">
-        <div class="card shadow">
-            <div class="card-body p-4">
-                <h4 class="card-title text-center mb-3">Panel Admin - EventPass</h4>
+<section class="auth-page">
+    <div class="auth-card card">
+        <div class="card-body">
+            <span class="eyebrow">Panel administrativo</span>
+            <h1 class="auth-title">Bienvenido de nuevo</h1>
+            <p class="auth-description">Inicia sesión para gestionar eventos e inscripciones.</p>
 
-                @if (error()) {
-                <div class="alert alert-danger py-2">{{ error() }}</div>
-                }
+            @if (error()) {
+            <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
+            }
 
-                <form (ngSubmit)="iniciarSesion()">
-                    <div class="mb-3">
-                        <label class="form-label" for="correoAdmin">Correo Administrador</label>
-                        <input id="correoAdmin" type="email" class="form-control" name="correo" [(ngModel)]="correo"
-                            placeholder="admin1@utp.edu.pe" required />
+            <form (ngSubmit)="iniciarSesion()">
+                <div class="mb-3">
+                    <label class="form-label" for="correoAdmin">Correo administrador</label>
+                    <input id="correoAdmin" type="email" class="form-control" name="correo" [(ngModel)]="correo"
+                        placeholder="admin1@utp.edu.pe" autocomplete="username" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label" for="passAdmin">Contraseña</label>
+                    <div class="input-group">
+                        <input id="passAdmin" [type]="mostrarPassword ? 'text' : 'password'" class="form-control"
+                            name="password" [(ngModel)]="password" autocomplete="current-password" required />
+                        <button class="btn btn-outline-secondary password-toggle" type="button"
+                            (click)="mostrarPassword = !mostrarPassword"
+                            [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+                            {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }}
+                        </button>
                     </div>
+                </div>
 
-                    <div class="mb-3">
-                        <label class="form-label" for="passAdmin">Contraseña</label>
-                        <input id="passAdmin" type="password" class="form-control" name="password"
-                            [(ngModel)]="password" required />
-                    </div>
+                <button type="submit" class="btn btn-primary w-100" [disabled]="cargando()">
+                    {{ cargando() ? 'Ingresando...' : 'Iniciar sesión' }}
+                </button>
+            </form>
 
-                    <button type="submit" class="btn btn-dark w-100" [disabled]="cargando()">
-                        {{ cargando() ? 'Ingresando...' : 'Iniciar Sesión' }}
-                    </button>
-                </form>
-
-                <p class="small text-muted mt-3 mb-0">Demo: admin1@utp.edu.pe / admin123</p>
+            <div class="demo-hint">
+                <strong>Acceso de demostración</strong>
+                <span>admin1@utp.edu.pe · admin123</span>
             </div>
         </div>
     </div>
-</div>
+</section>

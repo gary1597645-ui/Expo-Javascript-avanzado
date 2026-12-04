@@ -1,32 +1,32 @@
 import Link from 'next/link';
+import './eventpass-theme.css';
 
 export const metadata = {
-  title: 'EventPass Público | Catálogo de Eventos UTP',
+  title: 'EventPass | Eventos del campus',
   description: 'Consulta pública de eventos universitarios y estado de inscripciones sin iniciar sesión.',
+  icons: { icon: '/eventpass-mark.svg' },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
-      <head>
-        <link
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-light">
-        <nav className="navbar navbar-expand navbar-dark bg-dark mb-4">
-          <div className="container">
-            <Link className="navbar-brand fw-bold" href="/eventos">
-              EventPass Público (SSR)
+      <body>
+        <nav className="ep-topbar">
+          <div className="container ep-topbar-inner">
+            <Link className="ep-brand" href="/eventos">
+              <img className="ep-brand-mark" src="/eventpass-mark.svg" alt="" aria-hidden="true" />
+              <span className="ep-brand-copy">
+                <strong>EventPass</strong>
+                <small>Eventos del campus</small>
+              </span>
             </Link>
-            <div className="navbar-nav">
-              <Link className="nav-link" href="/eventos">Catálogo</Link>
-              <Link className="nav-link" href="/inscripcion/INS-0001">Consultar INS-0001</Link>
+            <div className="ep-topnav">
+              <Link href="/eventos">Catálogo</Link>
+              <Link href="/inscripcion/INS-0001">Consultar inscripción</Link>
             </div>
           </div>
         </nav>
-        <main className="container pb-5">{children}</main>
+        <main className="container ep-main">{children}</main>
       </body>
     </html>
   );

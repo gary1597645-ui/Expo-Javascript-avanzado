@@ -14,9 +14,15 @@ export default function Navbar() {
     };
 
     return (
-        <nav className={`navbar navbar-expand-lg ${theme === 'dark' ? 'navbar-dark bg-dark border-bottom' : 'navbar-light bg-light shadow-sm'}`}>
+        <nav className={`navbar navbar-expand-lg ep-navbar ${theme === 'dark' ? 'navbar-dark bg-dark border-bottom' : 'navbar-light bg-light shadow-sm'}`}>
             <div className="container">
-                <Link className="navbar-brand fw-bold" to="/">EventPass</Link>
+                <Link className="navbar-brand fw-bold ep-brand" to="/">
+                    <img className="ep-brand-mark" src="/eventpass-mark.svg" alt="" aria-hidden="true" />
+                    <span className="ep-brand-copy">
+                        <strong>EventPass</strong>
+                        <small>Portal del estudiante</small>
+                    </span>
+                </Link>
                 <div className="d-flex w-100 justify-content-between align-items-center">
                     <ul className="navbar-nav flex-row gap-3">
                         <li className="nav-item">

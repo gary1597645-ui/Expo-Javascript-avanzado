@@ -1,7 +1,7 @@
 import { leerDB } from '../data/store.js';
 import * as estadisticasCore from '../../../core-js/estadisticas.js';
 
-// Calcula los totales por estado, ocupación por evento y sedes únicas reutilizando core-js/estadisticas.js
+// Lee los datos y reutiliza core-js para calcular totales y ocupación por evento.
 export const obtenerEstadisticas = async (req, res, next) => {
     try {
         const db = await leerDB();

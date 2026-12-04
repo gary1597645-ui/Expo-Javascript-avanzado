@@ -5,7 +5,7 @@ import {
     crearInscripcionApi,
     cancelarInscripcionApi,
 } from '../services/inscripcionesAxios';
-//2Recibe el ID del estudiante y devuelve los datos,el estado de carga, el error y las funciones.
+//2Recibe el ID del estudiante y devuelve los datos,el estado de carga.
 export const useInscripciones = (estudianteId, incluirTodas = false) => {
     const [datos, setDatos] = useState([]);
     const [todas, setTodas] = useState([]);

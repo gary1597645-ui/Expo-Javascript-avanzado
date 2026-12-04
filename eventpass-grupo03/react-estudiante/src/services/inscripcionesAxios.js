@@ -1,12 +1,12 @@
 import axios from 'axios';
 
-// Reutiliza la URL base y el tiempo máximo de espera en las peticiones; si cambia el puerto del backend, solo se actualiza aquí.
+// Centraliza la URL base y el tiempo de espera para las llamadas a la API.
 const api = axios.create({
     baseURL: 'http://localhost:3000',
     timeout: 5000,
 });
 
-// Intercepta cada petición saliente y adjunta el token JWT guardado en localStorage
+// Adjunta el JWT a las solicitudes autenticadas sin repetir el encabezado en cada llamada.
 api.interceptors.request.use(
     (config) => {
         const token = localStorage.getItem('token');
@@ -18,7 +18,7 @@ api.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-// Convierte errores de red y HTTP; si se quita el manejo de 409, la demo de aforo lleno mostraría un error genérico en vez del motivo real.
+// Convierte los errores HTTP en mensajes que la interfaz puede mostrar al usuario.
 api.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -45,25 +45,25 @@ api.interceptors.response.use(
     }
 );
 
-// Obtiene las inscripciones de un estudiante específico filtrando por estudianteId (también soporta usuarioId si tu db.json usa ese campo).
+// Pide a la API las inscripciones asociadas al ID del estudiante.
 export const listarInscripcionesPorEstudiante = async (estudianteId) => {
     const { data } = await api.get(`/inscripciones?estudianteId=${estudianteId}`);
     return data;
 };
 
-// Lista todas las inscripciones registradas; si se elimina, el cálculo de cupos disponibles en el frontend quedaría incompleto.
+// Consulta todas las inscripciones para calcular la disponibilidad de los eventos.
 export const listarTodasInscripciones = async () => {
     const { data } = await api.get('/inscripciones');
     return data;
 };
 
-// Envía una nueva inscripción; si el evento está lleno, el interceptor response lanza el mensaje de aforo completo.
+// Envía a la API los datos de una nueva inscripción.
 export const crearInscripcionApi = async (nuevaInscripcion) => {
     const { data } = await api.post('/inscripciones', nuevaInscripcion);
     return data;
 };
 
-// Cancela una inscripción por ID enviando el token JWT en la cabecera; si se borra, el estudiante no podrá anular sus registros.
+// Solicita cancelar la inscripción indicada; el interceptor agrega el JWT.
 export const cancelarInscripcionApi = async (id) => {
     await api.delete(`/inscripciones/${id}`);
 };

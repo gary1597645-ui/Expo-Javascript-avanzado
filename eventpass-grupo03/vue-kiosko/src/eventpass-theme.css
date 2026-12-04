@@ -1,0 +1,259 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1d2939;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+  color: #1d2939;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  border: 0;
+  text-align: left;
+}
+
+.ep-shell {
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+}
+
+.ep-topbar {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6eaf2;
+}
+
+.ep-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #19253a;
+}
+
+.ep-brand-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.ep-brand-copy {
+  display: grid;
+  line-height: 1.1;
+}
+
+.ep-brand-copy strong {
+  font-size: 1.02rem;
+}
+
+.ep-brand-copy small {
+  margin-top: 0.25rem;
+  color: #667085;
+  font-size: 0.7rem;
+}
+
+.ep-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #d5f0e2;
+  border-radius: 999px;
+  background: #f0fbf5;
+  color: #188452;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.ep-live-indicator i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a06b;
+}
+
+.ep-dashboard {
+  padding: 2.5rem 0 4rem;
+}
+
+.ep-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.ep-eyebrow {
+  color: #5147d9;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ep-page-heading h1 {
+  margin: 0.45rem 0 0.35rem;
+  color: #17233a;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.ep-page-heading p {
+  margin: 0;
+  color: #667085;
+}
+
+.ep-refresh {
+  display: grid;
+  gap: 0.25rem;
+  color: #667085;
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.ep-refresh strong {
+  color: #344054;
+  font-size: 0.85rem;
+}
+
+.ep-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding: 1rem;
+  border: 1px solid #e6eaf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(27, 39, 67, 0.04);
+}
+
+.ep-filter-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-label {
+  margin: 0;
+  color: #344054;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.form-select {
+  min-height: 44px;
+  border-color: #d9deea;
+  border-radius: 10px;
+}
+
+.form-select:focus {
+  border-color: #8279ee;
+  box-shadow: 0 0 0 0.22rem rgba(81, 71, 217, 0.14);
+}
+
+.table-responsive,
+.ep-detail-card,
+.alert {
+  overflow: hidden;
+  border: 1px solid #e6eaf2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(27, 39, 67, 0.04);
+}
+
+.table {
+  margin: 0;
+  color: #344054;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.8rem;
+  border-color: #e8ebf2;
+}
+
+.table-dark th {
+  color: #475467;
+  background: #f1f3f9;
+  border-color: #e6eaf2;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.table tbody td {
+  background: #fff;
+}
+
+.alert {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  color: #344054;
+}
+
+.alert-info {
+  background: #f0f7ff;
+}
+
+.alert-danger {
+  background: #fff4f2;
+}
+
+.ep-detail-card {
+  box-shadow: 0 12px 32px rgba(27, 39, 67, 0.06);
+}
+
+.ep-detail-card .card-body {
+  padding: 1.25rem;
+}
+
+.ep-detail-card .btn {
+  border-radius: 9px;
+}
+
+@media (max-width: 700px) {
+  .ep-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ep-refresh {
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .ep-filter-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .ep-live-indicator {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 0.55rem;
+    font-size: 0.8rem;
+  }
+}

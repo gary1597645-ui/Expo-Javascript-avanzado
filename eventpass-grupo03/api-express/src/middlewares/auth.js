@@ -1,21 +1,21 @@
 import jwt from 'jsonwebtoken';
 
-// Clave secreta para firmar y verificar tokens; si cambia entre la firma y la verificación, todos los tokens activos quedan invalidados al instante (401).
+// Usa la misma clave para firmar el JWT y verificar que no haya sido alterado.
 const SECRETO = process.env.JWT_SECRETO ?? 'eventpass-secreto-2026';
 
-// Genera el JWT incluyendo únicamente id y rol con expiración de 2 horas; nunca se incluye el password porque el payload de un JWT es Base64 legible por cualquiera.
+// El token incluye el ID y el rol del usuario, y expira en dos horas.
 export const firmarToken = (usuario) =>
     jwt.sign({ id: usuario.id, rol: usuario.rol }, SECRETO, { expiresIn: '2h' });
 
-// Middleware de autenticación: extrae "Bearer <token>" de Authorization; si se borra de una ruta protegida, cualquiera en Thunder Client podría ejecutarla sin iniciar sesión.
+// Lee el JWT del encabezado Authorization y valida su firma y vigencia.
 export const verificarToken = (req, res, next) => {
     const [tipo, token] = (req.headers.authorization ?? '').split(' ');
-    // Si no viene el esquema Bearer o falta el token, corta la petición y responde 401 Unauthorized.
+    // Responde 401 si falta el token o no usa el esquema Bearer.
     if (tipo !== 'Bearer' || !token) {
         return res.status(401).json({ error: 'Token requerido' });
     }
     try {
-        // Valida la firma y vigencia del token; si pasó las 2h o fue alterado, salta al catch y devuelve 401.
+        // Rechaza con 401 los tokens inválidos o vencidos.
         req.usuario = jwt.verify(token, SECRETO);
         next();
     } catch {
@@ -23,7 +23,7 @@ export const verificarToken = (req, res, next) => {
     }
 };
 
-// Middleware de autorización por rol: exige que req.usuario.rol sea 'admin'; si se elimina, un estudiante con su propio token podría crear/borrar eventos o aprobar inscripciones.
+// Comprueba el rol antes de permitir operaciones de administración.
 export const soloAdmin = (req, res, next) =>
     req.usuario?.rol === 'admin'
         ? next()

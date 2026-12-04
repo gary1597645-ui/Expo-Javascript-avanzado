@@ -3,24 +3,28 @@
 ## Integrantes
 
 - Gary Manuel Mautino Paucar 
-- José Mauricio Terrazos Espinal  
 - Jefferson Molleapaza Cosi
-- joel Pacheco Quispe Orlando
--  Carpio caceres Joseph Joao
+- Joseph Joao Carpio Caceres
+
 **Dominio:** EventPass (Eventos / Inscripciones / aforo)
 **Uso de IA:** Se utilizó IA como apoyo para revisar, adaptar y probar partes del código del proyecto.
 
-EventPass tiene cuatro frontends que consumen la misma API: portal de estudiante en React, panel administrativo en Angular, kiosko en Vue y portal público SSR en Next.js. La API usa `json-server`; para el aforo cuentan las inscripciones `confirmada` y `aprobada`.
+EventPass tiene cuatro frontends que consumen la API Express: portal de estudiante en React, panel administrativo en Angular, kiosko en Vue y portal público SSR en Next.js. Para el aforo cuentan las inscripciones `confirmada` y `aprobada`.
 
-## Iniciar la API
+## Iniciar la API Express
 
 ```powershell
-cd api-mock
+cd api-express
 npm ci
-npm run api
+npm run hash-passwords
+npm start
 ```
 
-La API queda disponible en `http://localhost:3000`, con recursos `/eventos` e `/inscripciones`. Los horarios de evento son opcionales y se usan en la grilla de Vue; si faltan, se muestra disponibilidad durante todo el día.
+El script de contraseñas es idempotente: convierte las claves de texto de la base inicial a bcrypt y deja intactos los hashes existentes. La API queda disponible en `http://localhost:3000`, con recursos `/eventos`, `/inscripciones`, `/usuarios` y `/auth/login`. No ejecutes `api-mock` al mismo tiempo: ambos servidores usan el puerto 3000.
+
+`api-mock` queda como alternativa de demostración antigua con una base independiente; no implementa autenticación JWT y sus datos no se sincronizan con Express. Usa Express para ejecutar el proyecto completo.
+
+Los horarios de evento son opcionales y se usan en la grilla de Vue; si faltan, se muestra disponibilidad durante todo el día.
 
 ## Iniciar Angular
 

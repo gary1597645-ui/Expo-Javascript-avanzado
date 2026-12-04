@@ -3,10 +3,10 @@
     {
       "id": 1,
       "nombre": "Laura Medina",
-      "correo": "laura.medina@utp.edu.pe",
+      "correo": "admin1@utp.edu.pe",
       "codigo": "U10000001",
       "rol": "admin",
-      "password": "$2a$10$gvjnLH0Lms8QVSzg1/iPjeppTHq9jSfBCs62pX39j84ujyDgUq4om"
+      "password": "$2a$10$/f3AKz2YsKsLwEt66JMJXO0CEGqiBKNt5M8ifyiDMWuRSmqX1HCtO"
     },
     {
       "id": 2,
@@ -14,7 +14,7 @@
       "correo": "diego.rojas@utp.edu.pe",
       "codigo": "U10000002",
       "rol": "admin",
-      "password": "$2a$10$B.T1NCYd4HO6hAIXUmleTe5J916XGg3LTb6FFHe.c5g4ifAG17o0q"
+      "password": "$2a$10$GD/bt233fkBuA4ikbRKRG.0yVp1iTrvpC8psZ8lOv.f2MDB5imsRu"
     },
     {
       "id": 3,
@@ -22,7 +22,7 @@
       "correo": "ana.torres@utp.edu.pe",
       "codigo": "U20231234",
       "rol": "estudiante",
-      "password": "$2a$10$v5Xoooyr4muA/xwQ1qyiUu8U266G7v2lDQgj815JG0K2Nw7dKBzXK"
+      "password": "$2a$10$Pc7XgchNR2721gLVBSUUxO5Q.RdpZLTbu5X1Bey3VJYBc/bIfzM1K"
     },
     {
       "id": 4,
@@ -30,7 +30,7 @@
       "correo": "luis.quispe@utp.edu.pe",
       "codigo": "U20231235",
       "rol": "estudiante",
-      "password": "$2a$10$qzQticlCzDZalnnWAMaI1.lO9PKzI4KrjikJUgh1ZXigahcJ81ZzW"
+      "password": "$2a$10$V721bM9j7/6EbMPt07AZUuyhLwFVLdU0/laRuoArIJUhuy3pCyaRG"
     },
     {
       "id": 5,
@@ -38,7 +38,7 @@
       "correo": "maria.gomez@utp.edu.pe",
       "codigo": "U20231236",
       "rol": "estudiante",
-      "password": "$2a$10$24JqkskEDcffOvxf283OJObdLKRczjFZbdvt1tGhfogmafaCLVtoW"
+      "password": "$2a$10$oIdW6tv/y6GmCrreljXvz.oKnwzD1oJMzHAB7YsXY.SXN/jHayJ2y"
     },
     {
       "id": 6,
@@ -46,7 +46,7 @@
       "correo": "carlos.ruiz@utp.edu.pe",
       "codigo": "U20231237",
       "rol": "estudiante",
-      "password": "$2a$10$/UleQvV7rdoMWeaYwCFw0.bJuGAhYbB12eu09RIBOeUfmidGeWmVy"
+      "password": "$2a$10$P1EOOEpmjBXvbWzKqHyLSed0ByGmHCqX4zvKzMfGyVlODHD8kNXoO"
     },
     {
       "id": 7,
@@ -54,7 +54,7 @@
       "correo": "sofia.vega@utp.edu.pe",
       "codigo": "U20231238",
       "rol": "estudiante",
-      "password": "$2a$10$E6IvcuLErE7C0qlqGAj9G.afbjh3JugOWuMrJwshEufhdEOlNB3xO"
+      "password": "$2a$10$DAewN9.uWiRxDUX7QCIs0OhYO.GHfRTFfIVNHWvOlJNNlKwLW/zU6"
     },
     {
       "id": 8,
@@ -62,14 +62,14 @@
       "correo": "pedro.silva@utp.edu.pe",
       "codigo": "U20231239",
       "rol": "estudiante",
-      "password": "$2a$10$o5ykiF06m4hV/SHDFwbFqOUxVkLoaG1YvGKJMEFHAYbRQvgm/dLaa"
+      "password": "$2a$10$llbkApbcSBN8QVWaiM6dp.d3GTQsIjMP0RoCB1cviq3mkBMchWy8G"
     }
   ],
   "eventos": [
     {
       "nombre": "Conferencia de JavaScriptt",
       "lugar": "Auditorio Principal",
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-09",
       "capacidadMax": 5,
       "descripcion": "Charla sobre JavaScript moderno y desarrollo web.",
       "horaInicio": "09:00",
@@ -327,17 +327,6 @@
       "estado": "aprobada",
       "creadoEn": "2026-11-25T22:16:44.632Z",
       "id": 26
-    },
-    {
-      "codigo": "INS-1963",
-      "eventoId": 5,
-      "estudianteId": 3,
-      "estudianteNombre": "Ana Torres",
-      "fechaInscripcion": "2026-11-29",
-      "estado": "aprobada",
-      "creadoEn": "2026-11-29T23:35:31.967Z",
-      "id": 27,
-      "usuarioId": 3
     },
     {
       "codigo": "INS-1070",

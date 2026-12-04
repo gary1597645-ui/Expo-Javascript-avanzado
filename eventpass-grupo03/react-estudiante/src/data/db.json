@@ -3,7 +3,7 @@
     {
       "id": 1,
       "nombre": "Laura Medina",
-      "correo": "laura.medina@utp.edu.pe",
+      "correo": "admin1@utp.edu.pe",
       "codigo": "U10000001",
       "rol": "admin",
       "password": "admin123"

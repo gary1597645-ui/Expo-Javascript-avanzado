@@ -1,6 +1,6 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
-// Clona cada petición HTTP saliente e inyecta el header "Authorization: Bearer <token>"; verifica que localStorage exista para no romper el renderizado SSR en Node.js.
+// Agrega el JWT al encabezado Authorization cuando hay sesión iniciada.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
 

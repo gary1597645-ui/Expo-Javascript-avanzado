@@ -1,8 +1,8 @@
 import { leerDB, guardarDB } from '../data/store.js';
-// Reutiliza la lógica de validación de la Unidad 1 (core-js) para mantener las mismas reglas en navegador y servidor.
+// Reutiliza validaciones de fecha y hora del core-js al revisar los datos recibidos.
 import * as validadores from '../../../core-js/validadores.js';
 
-// Lista eventos aplicando filtros opcionales por query params igual que hacía json-server; soporta "lugar" (de tu db.json) y "sede".
+// Devuelve los eventos y aplica los filtros incluidos en la consulta.
 export const listarEventos = async (req, res, next) => {
     try {
         const db = await leerDB();
@@ -32,7 +32,7 @@ export const listarEventos = async (req, res, next) => {
     }
 };
 
-// Busca un evento puntual por ID; si no existe devuelve 404 para activar notFound() en Next.js.
+// Busca un evento por ID y responde 404 si no existe.
 export const obtenerEvento = async (req, res, next) => {
     try {
         const db = await leerDB();
@@ -44,7 +44,7 @@ export const obtenerEvento = async (req, res, next) => {
     }
 };
 
-// Crea un evento nuevo tras validar con core-js usando capacidadMax (o capacidad); si falla devuelve 400 con el arreglo de errores.
+// Revisa los datos recibidos antes de guardar un evento nuevo.
 export const crearEvento = async (req, res, next) => {
     try {
         const errores = typeof validadores.validarEvento === 'function' ? validadores.validarEvento(req.body) : [];
@@ -63,20 +63,20 @@ export const crearEvento = async (req, res, next) => {
         }
 
         const db = await leerDB();
-        // Calcula un ID numérico correlativo.
+        // Asigna un ID consecutivo para identificar el nuevo evento.
         const nuevoId = db.eventos.length > 0 ? Math.max(...db.eventos.map((e) => Number(e.id))) + 1 : 1;
         const nuevoEvento = { ...req.body, id: nuevoId };
 
         db.eventos.push(nuevoEvento);
         await guardarDB(db);
-        // Responde 201 Created según el estándar REST.
+        // Devuelve el evento creado con el estado HTTP 201.
         res.status(201).json(nuevoEvento);
     } catch (err) {
         next(err);
     }
 };
 
-// Actualiza un evento existente conservando su id original para evitar que el cuerpo de la petición sobrescriba la clave primaria.
+// Actualiza los datos y conserva el ID original del evento.
 export const actualizarEvento = async (req, res, next) => {
     try {
         const db = await leerDB();
@@ -96,7 +96,7 @@ export const actualizarEvento = async (req, res, next) => {
     }
 };
 
-// Elimina un evento por índice con splice y persiste el cambio; si no existe devuelve 404.
+// Elimina el evento y persiste el cambio en db.json.
 export const eliminarEvento = async (req, res, next) => {
     try {
         const db = await leerDB();

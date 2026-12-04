@@ -1,1 +1,252 @@
 /* You can add global styles to this file, and also import other style files */
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #1d2939;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+}
+
+.ep-navbar {
+  min-height: 76px;
+  padding-block: 0.7rem;
+  background: #fff;
+  border-bottom: 1px solid #e6eaf2;
+  box-shadow: 0 4px 18px rgba(27, 39, 67, 0.04);
+}
+
+.ep-navbar .container {
+  max-width: 1180px;
+}
+
+.ep-navbar .navbar-collapse {
+  display: flex !important;
+  flex-basis: auto;
+}
+
+.ep-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #19253a;
+  letter-spacing: -0.03em;
+}
+
+.ep-brand:hover {
+  color: #5147d9;
+}
+
+.ep-brand-mark {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.ep-brand-copy {
+  display: grid;
+  line-height: 1.1;
+}
+
+.ep-brand-copy strong {
+  font-size: 1.02rem;
+}
+
+.ep-brand-copy small {
+  margin-top: 0.25rem;
+  color: #667085;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.ep-navbar .nav-link {
+  padding-inline: 0.8rem;
+  color: #5a667a;
+  font-weight: 600;
+}
+
+.ep-navbar .nav-link:hover,
+.ep-navbar .nav-link.active {
+  color: #5147d9;
+}
+
+.container {
+  max-width: 1160px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: #17233a;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.card {
+  border: 1px solid #e7eaf1;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(27, 39, 67, 0.06) !important;
+}
+
+.card-header,
+.card-header.bg-dark {
+  padding: 1rem 1.25rem;
+  color: #344054 !important;
+  background: #f6f7fb !important;
+  border-bottom: 1px solid #e7eaf1;
+}
+
+.btn {
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 650;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary,
+.btn-success {
+  background: #5147d9;
+  border-color: #5147d9;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background: #4036c0;
+  border-color: #4036c0;
+}
+
+.btn-outline-primary {
+  color: #5147d9;
+  border-color: #c9c6f4;
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  border-color: #d9deea;
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #8279ee;
+  box-shadow: 0 0 0 0.22rem rgba(81, 71, 217, 0.14);
+}
+
+.form-label {
+  color: #344054;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.table {
+  --bs-table-bg: #fff;
+  --bs-table-color: #344054;
+  border-color: #e8ebf2;
+  border-radius: 14px;
+}
+
+.table thead.table-dark th {
+  color: #475467;
+  background: #f1f3f9;
+  border-color: #e6eaf2;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.auth-page {
+  display: grid;
+  min-height: min(680px, calc(100vh - 150px));
+  place-items: start center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  width: min(100%, 460px);
+  overflow: hidden;
+}
+
+.auth-card .card-body {
+  padding: clamp(1.5rem, 5vw, 2.4rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: #5147d9;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.auth-title {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.65rem, 4vw, 2rem);
+}
+
+.auth-description {
+  margin-bottom: 1.6rem;
+  color: #667085;
+  line-height: 1.6;
+}
+
+.password-toggle {
+  min-width: 88px;
+  border-color: #d9deea;
+  color: #475467;
+}
+
+.demo-hint {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e6e3ff;
+  border-radius: 12px;
+  background: #f7f6ff;
+  color: #534b81;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 991px) {
+  .ep-navbar .container {
+    flex-wrap: wrap;
+  }
+
+  .ep-navbar .navbar-collapse {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .ep-navbar .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 575px) {
+  .ep-navbar .container {
+    padding-inline: 1rem;
+  }
+
+  .ep-navbar .navbar-nav {
+    gap: 0.15rem;
+  }
+}
